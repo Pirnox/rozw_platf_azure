@@ -1,0 +1,12 @@
+# Stan Terraforma - może zawierać sekrety
+*.tfstate
+*.tfstate.*
+.terraform/
+.terraform.lock.hcl
+
+# Twoje hasła
+terraform.tfvars
+*.auto.tfvars
+
+# Klucze
+*.pem
