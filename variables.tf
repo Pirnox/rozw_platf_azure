@@ -1,17 +1,17 @@
 variable "resource_group_name" {
-  description = "Nazwa Resource Group"
+  description = "Resource Group name"
   type        = string
   default     = "rg-projekt-vm-ne"
 }
 
 variable "location" {
-  description = "Region Azure"
+  description = "Azure region"
   type        = string
   default     = "norwayeast"
 }
 
 variable "windows_admin_password" {
-  description = "Hasło administratora Windows VM (min 12 znaków, mieszane)"
+  description = "Windows VM administrator password (min 12 chars, mixed case)"
   type        = string
   sensitive   = true
 }

@@ -30,7 +30,7 @@ resource "azurerm_resource_group" "main" {
 }
 
 # ============================================================
-# Sieć
+# Network
 # ============================================================
 resource "azurerm_virtual_network" "main" {
   name                = "vnet-main"
@@ -128,7 +128,7 @@ resource "azurerm_bastion_host" "main" {
 }
 
 # ============================================================
-# Klucz SSH dla Nginxa (generowany automatycznie)
+# SSH Key for Nginx (auto-generated)
 # ============================================================
 resource "tls_private_key" "ssh" {
   algorithm = "RSA"
@@ -193,11 +193,10 @@ resource "azurerm_linux_virtual_machine" "nginx" {
     version   = "latest"
   }
 
-  # Skrypt który automatycznie zainstaluje Nginxa
   custom_data = base64encode(file("${path.module}/cloud-init.yaml"))
 }
 
-# Data disk dodatkowy (32 GB Premium SSD)
+# Additional data disk (32 GB Premium SSD)
 resource "azurerm_managed_disk" "nginx_data" {
   name                 = "datadisk-nginx-1"
   location             = azurerm_resource_group.main.location
@@ -216,7 +215,7 @@ resource "azurerm_virtual_machine_data_disk_attachment" "nginx_data" {
 }
 
 # ============================================================
-# VM Windows - Zone 2, snet-web-b
+# Windows VM - Zone 2, snet-web-b
 # ============================================================
 resource "azurerm_network_interface" "windows" {
   name                = "nic-windows"
@@ -258,14 +257,14 @@ resource "azurerm_windows_virtual_machine" "windows" {
 }
 
 # ============================================================
-# Recovery Services Vault + backupy
+# Recovery Services Vault + Backups
 # ============================================================
 resource "azurerm_recovery_services_vault" "main" {
   name                = "rsv-projekt"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku                 = "Standard"
-  soft_delete_enabled = false  # ułatwia kasowanie po prezentacji
+  soft_delete_enabled = false  # simplifies cleanup after the demo
 }
 
 resource "azurerm_backup_policy_vm" "daily" {
