@@ -264,7 +264,6 @@ resource "azurerm_recovery_services_vault" "main" {
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   sku                 = "Standard"
-  soft_delete_enabled = false  # simplifies cleanup after the demo
 }
 
 resource "azurerm_backup_policy_vm" "daily" {
