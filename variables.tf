@@ -15,3 +15,9 @@ variable "windows_admin_password" {
   type        = string
   sensitive   = true
 }
+
+variable "vm_size" {
+  description = "Rozmiar VM"
+  type        = string
+  default     = "Standard_B2s_v2"
+}

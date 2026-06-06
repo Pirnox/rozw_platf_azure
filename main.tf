@@ -166,7 +166,7 @@ resource "azurerm_linux_virtual_machine" "nginx" {
   name                = "vm-nginx-1"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  size                = "Standard_B2s"
+  size                = var.vm_size
   zone                = "1"
   admin_username      = "azureuser"
 
@@ -233,7 +233,7 @@ resource "azurerm_windows_virtual_machine" "windows" {
   name                = "vm-windows"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  size                = "Standard_B2s"
+  size                = var.vm_size
   zone                = "2"
   admin_username      = "azureuser"
   admin_password      = var.windows_admin_password
